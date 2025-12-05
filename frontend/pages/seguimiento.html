@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguimiento de Pedidos - Dulce Miel</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1><a href="../index.html">🍯 Dulce Miel</a></h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="carrito.html">Carrito <span class="cart-count">0</span></a></li>
+                <li><a href="seguimiento.html" class="active">Seguimiento</a></li>
+                <!-- Fixed admin button to work on all pages -->
+                <li><button class="btn-admin" onclick="mostrarLoginAdmin()">Admin</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Seguimiento -->
+    <section class="tracking-section">
+        <div class="container">
+            <h2>Seguimiento de Pedidos</h2>
+            
+            <div class="tracking-search">
+                <input type="text" id="trackingInput" placeholder="Ingresa tu número de pedido (ej: PED-001)">
+                <button class="btn btn-primary" onclick="buscarPedido()">Buscar</button>
+            </div>
+
+            <div id="trackingResult" class="tracking-result" style="display: none;">
+                <div class="order-info">
+                    <h3>Pedido <span id="orderNumber"></span></h3>
+                    <p>Fecha: <span id="orderDate"></span></p>
+                    <p>Estado: <span id="orderStatus" class="status-badge"></span></p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline-item completed">
+                        <div class="timeline-marker">✓</div>
+                        <div class="timeline-content">
+                            <h4>Pedido Confirmado</h4>
+                            <p>Tu pedido ha sido confirmado</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item completed">
+                        <div class="timeline-marker">✓</div>
+                        <div class="timeline-content">
+                            <h4>Preparando Envío</h4>
+                            <p>Estamos preparando tu pedido</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item active" id="timelineEnvio">
+                        <div class="timeline-marker">📦</div>
+                        <div class="timeline-content">
+                            <h4>En Tránsito</h4>
+                            <p>Tu pedido está en camino</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item" id="timelineEntrega">
+                        <div class="timeline-marker">🏠</div>
+                        <div class="timeline-content">
+                            <h4>Entregado</h4>
+                            <p>Tu pedido ha sido entregado</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-items">
+                    <h4>Artículos del Pedido</h4>
+                    <div id="orderItemsList"></div>
+                </div>
+            </div>
+
+            <div id="trackingEmpty" class="tracking-empty">
+                <p>Ingresa un número de pedido para ver el seguimiento</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Added login modal so admin button works on all pages -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarLoginAdmin()">&times;</span>
+            <h2>Acceso Administrador</h2>
+            <form onsubmit="loginAdmin(event)">
+                <input type="text" placeholder="Usuario" id="adminUser" required>
+                <input type="password" placeholder="Contraseña" id="adminPass" required>
+                <button type="submit" class="btn btn-primary">Ingresar</button>
+            </form>
+            <p class="hint">Demo: usuario: <strong>admin</strong> | contraseña: <strong>admin</strong></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Dulce Miel. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

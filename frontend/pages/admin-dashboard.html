@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Dulce Miel</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body class="admin-page">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="sidebar-header">
+            <h2>🍯 Dulce Miel</h2>
+            <p>Panel Admin</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" onclick="cambiarTab('dashboard')">
+                <span class="icon">📊</span> Dashboard
+            </a>
+            <a href="#" class="nav-item" onclick="cambiarTab('ventas')">
+                <span class="icon">💰</span> Ventas
+            </a>
+            <a href="#" class="nav-item" onclick="cambiarTab('clientes')">
+                <span class="icon">👥</span> Clientes
+            </a>
+            <a href="#" class="nav-item" onclick="cambiarTab('productos')">
+                <span class="icon">📦</span> Productos
+            </a>
+            <a href="#" class="nav-item" onclick="cambiarTab('marketing')">
+                <span class="icon">📢</span> Marketing
+            </a>
+            <a href="#" class="nav-item" onclick="cambiarTab('reportes')">
+                <span class="icon">📈</span> Reportes
+            </a>
+        </nav>
+        <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Header -->
+        <header class="admin-header">
+            <h1 id="pageTitle">Dashboard</h1>
+            <div class="admin-user">
+                <span>Admin</span>
+                <button onclick="logout()">Salir</button>
+            </div>
+        </header>
+
+        <!-- Dashboard Tab -->
+        <section id="dashboard" class="tab-content active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3>Ventas Totales</h3>
+                        <p class="stat-value">S/ 44,250</p>
+                        <p class="stat-change">+15% este mes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📦</div>
+                    <div class="stat-info">
+                        <h3>Pedidos</h3>
+                        <p class="stat-value">248</p>
+                        <p class="stat-change">+8 hoy</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>Clientes</h3>
+                        <p class="stat-value">1,245</p>
+                        <p class="stat-change">+32 nuevos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <h3>Calificación</h3>
+                        <p class="stat-value">4.8/5</p>
+                        <p class="stat-change">Excelente</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-charts">
+                <div class="chart-container">
+                    <h3>Ventas por Mes</h3>
+                    <div class="chart-placeholder">
+                        <p>Gráfico de Ventas 📊</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <h3>Productos Más Vendidos</h3>
+                    <div class="chart-placeholder">
+                        <p>Gráfico de Productos 📈</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ventas Tab -->
+        <section id="ventas" class="tab-content">
+            <div class="section-header">
+                <h2>Gestión de Ventas</h2>
+                <button class="btn btn-primary" onclick="exportarVentas()">Exportar</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>ID Pedido</th>
+                        <th>Cliente</th>
+                        <th>Monto</th>
+                        <th>Fecha</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="ventasTable">
+                    <!-- Se llena con JavaScript -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Clientes Tab -->
+        <section id="clientes" class="tab-content">
+            <div class="section-header">
+                <h2>Gestión de Clientes</h2>
+                <input type="text" placeholder="Buscar cliente..." class="search-input">
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Teléfono</th>
+                        <th>Pedidos</th>
+                        <th>Gasto Total</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="clientesTable">
+                    <!-- Se llena con JavaScript -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Productos Tab -->
+        <section id="productos" class="tab-content">
+            <div class="section-header">
+                <h2>Gestión de Productos</h2>
+                <button class="btn btn-primary" onclick="agregarProducto()">Agregar Producto</button>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Categoría</th>
+                        <th>Precio</th>
+                        <th>Stock</th>
+                        <th>Ventas</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="productosTable">
+                    <!-- Se llena con JavaScript -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Marketing Tab -->
+        <section id="marketing" class="tab-content">
+            <div class="section-header">
+                <h2>Marketing y Promociones</h2>
+                <button class="btn btn-primary" onclick="crearPromocion()">Nueva Promoción</button>
+            </div>
+            
+            <div class="marketing-grid">
+                <div class="marketing-card">
+                    <h3>Promociones Activas</h3>
+                    <div id="promocionesActivas">
+                        <!-- Se llena con JavaScript -->
+                    </div>
+                </div>
+                <div class="marketing-card">
+                    <h3>Campañas de Email</h3>
+                    <div id="campanasEmail">
+                        <!-- Se llena con JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="marketing-section">
+                <h3>Crear Nueva Promoción</h3>
+                <form class="promo-form">
+                    <input type="text" placeholder="Nombre de la promoción" required>
+                    <textarea placeholder="Descripción" required></textarea>
+                    <input type="number" placeholder="Descuento %" min="0" max="100" required>
+                    <input type="date" required>
+                    <button type="submit" class="btn btn-primary">Crear Promoción</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Reportes Tab -->
+        <section id="reportes" class="tab-content">
+            <div class="section-header">
+                <h2>Reportes</h2>
+                <button class="btn btn-primary" onclick="generarReporte()">Generar Reporte</button>
+            </div>
+            
+            <div class="reportes-grid">
+                <div class="reporte-card">
+                    <h3>Reporte de Ventas</h3>
+                    <p>Período: Enero - Octubre 2024</p>
+                    <span class="reporte-value">S/ 45,230</span>
+                    <button class="btn btn-secondary">Descargar</button>
+                </div>
+                <div class="reporte-card">
+                    <h3>Reporte de Clientes</h3>
+                    <p>Clientes activos: 1,245</p>
+                    <span class="reporte-value">+12% crecimiento</span>
+                    <button class="btn btn-secondary">Descargar</button>
+                </div>
+                <div class="reporte-card">
+                    <h3>Reporte de Inventario</h3>
+                    <p>Productos en stock: 450</p>
+                    <span class="reporte-value">Óptimo</span>
+                    <button class="btn btn-secondary">Descargar</button>
+                </div>
+                <div class="reporte-card">
+                    <h3>Reporte de Marketing</h3>
+                    <p>Campañas activas: 5</p>
+                    <span class="reporte-value">CTR: 3.2%</span>
+                    <button class="btn btn-secondary">Descargar</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

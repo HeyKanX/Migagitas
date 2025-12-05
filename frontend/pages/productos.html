@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Dulce Miel</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1><a href="../index.html">🍯 Dulce Miel</a></h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html" class="active">Productos</a></li>
+                <li><a href="carrito.html">Carrito <span class="cart-count">0</span></a></li>
+                <li><a href="seguimiento.html">Seguimiento</a></li>
+                <!-- Fixed admin button to work on all pages -->
+                <li><button class="btn-admin" onclick="mostrarLoginAdmin()">Admin</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Productos -->
+    <section class="products-section">
+        <div class="container">
+            <h2>Nuestros Productos</h2>
+            
+            <!-- Filtros -->
+            <div class="filters">
+                <button class="filter-btn active" onclick="filtrarProductos('todos')">Todos</button>
+                <button class="filter-btn" onclick="filtrarProductos('miel-pura')">Miel Pura</button>
+                <button class="filter-btn" onclick="filtrarProductos('miel-especial')">Miel Especial</button>
+                <button class="filter-btn" onclick="filtrarProductos('derivados')">Derivados</button>
+            </div>
+
+            <!-- Grid de Productos -->
+            <div class="products-grid" id="productosGrid">
+                <!-- Se llena con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Producto -->
+    <div id="productoModal" class="modal">
+        <div class="modal-content modal-producto">
+            <span class="close" onclick="cerrarModalProducto()">&times;</span>
+            <div class="modal-producto-content">
+                <img id="modalImg" src="/placeholder.svg" alt="">
+                <div class="modal-info">
+                    <h2 id="modalNombre"></h2>
+                    <p id="modalDescripcion"></p>
+                    <p class="precio" id="modalPrecio"></p>
+                    <div class="cantidad-selector">
+                        <button onclick="decrementarCantidad()">-</button>
+                        <input type="number" id="cantidadProducto" value="1" min="1">
+                        <button onclick="incrementarCantidad()">+</button>
+                    </div>
+                    <button class="btn btn-primary" onclick="agregarAlCarrito()">Agregar al Carrito</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Added login modal so admin button works on all pages -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarLoginAdmin()">&times;</span>
+            <h2>Acceso Administrador</h2>
+            <form onsubmit="loginAdmin(event)">
+                <input type="text" placeholder="Usuario" id="adminUser" required>
+                <input type="password" placeholder="Contraseña" id="adminPass" required>
+                <button type="submit" class="btn btn-primary">Ingresar</button>
+            </form>
+            <p class="hint">Demo: usuario: <strong>admin</strong> | contraseña: <strong>admin</strong></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Dulce Miel. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

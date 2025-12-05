@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulce Miel - Miel de Abeja Premium</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1>🍯 Dulce Miel</h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="pages/productos.html">Productos</a></li>
+                <li><a href="pages/carrito.html">Carrito <span class="cart-count">0</span></a></li>
+                <li><a href="pages/seguimiento.html">Seguimiento</a></li>
+                <li><button class="btn-admin" onclick="mostrarLoginAdmin()">Admin</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Miel de Abeja 100% Natural</h2>
+            <p>Producida con amor en nuestros apiarios</p>
+            <a href="pages/productos.html" class="btn btn-primary">Comprar Ahora</a>
+        </div>
+    </section>
+
+    <!-- Características -->
+    <section class="features">
+        <div class="container">
+            <h2>¿Por qué elegir Dulce Miel?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🌿</div>
+                    <h3>100% Natural</h3>
+                    <p>Sin aditivos ni conservantes artificiales</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🐝</div>
+                    <h3>Producción Sostenible</h3>
+                    <p>Cuidamos el bienestar de nuestras abejas</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Certificada</h3>
+                    <p>Cumple con todos los estándares de calidad</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Envío Rápido</h3>
+                    <p>Entrega en 24-48 horas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Promociones -->
+    <section class="promotions">
+        <div class="container">
+            <h2>Promociones Especiales</h2>
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <h3>Descuento por Volumen</h3>
+                    <p class="promo-discount">-20%</p>
+                    <p>En compras mayores a 3 frascos</p>
+                </div>
+                <div class="promo-card">
+                    <h3>Pack Familiar</h3>
+                    <p class="promo-discount">-15%</p>
+                    <p>6 frascos de 500ml por S/ 160</p>
+                </div>
+                <div class="promo-card">
+                    <h3>Suscripción Mensual</h3>
+                    <p class="promo-discount">-25%</p>
+                    <p>Recibe miel fresca cada mes</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="container">
+            <h2>Suscríbete a Nuestra Pagina</h2>
+            <form class="newsletter-form" onsubmit="suscribirNewsletter(event)">
+                <input type="email" placeholder="Tu correo electrónico" required>
+                <button type="submit" class="btn btn-primary">Suscribirse</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Dulce Miel. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Servicio</a>
+                <a href="#">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Login Admin -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarLoginAdmin()">&times;</span>
+            <h2>Acceso Administrador</h2>
+            <form onsubmit="loginAdmin(event)">
+                <input type="text" placeholder="Usuario" id="adminUser" required>
+                <input type="password" placeholder="Contraseña" id="adminPass" required>
+                <button type="submit" class="btn btn-primary">Ingresar</button>
+            </form>
+            <p class="hint">Demo: usuario: <strong>admin</strong> | contraseña: <strong>admin</strong></p>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

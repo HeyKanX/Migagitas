@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito - Dulce Miel</title>
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="navbar-brand">
+                <h1><a href="../index.html">🍯 Dulce Miel</a></h1>
+            </div>
+            <ul class="navbar-menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
+                <li><a href="carrito.html" class="active">Carrito <span class="cart-count">0</span></a></li>
+                <li><a href="seguimiento.html">Seguimiento</a></li>
+                <!-- Fixed admin button to work on all pages -->
+                <li><button class="btn-admin" onclick="mostrarLoginAdmin()">Admin</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Carrito -->
+    <section class="cart-section">
+        <div class="container">
+            <h2>Tu Carrito de Compras</h2>
+            
+            <div class="cart-content">
+                <div class="cart-items" id="cartItems">
+                    <!-- Se llena con JavaScript -->
+                </div>
+                
+                <div class="cart-summary">
+                    <h3>Resumen del Pedido</h3>
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">S/ 0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Envío:</span>
+                        <span id="envio">S/ 18.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Impuestos:</span>
+                        <span id="impuestos">S/ 0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Total:</span>
+                        <span id="total">S/ 0.00</span>
+                    </div>
+                    <button class="btn btn-primary btn-block" onclick="procederCheckout()">Proceder al Pago</button>
+                    <a href="productos.html" class="btn btn-secondary btn-block">Seguir Comprando</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Checkout -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarCheckout()">&times;</span>
+            <h2>Información de Envío</h2>
+            <form onsubmit="completarPedido(event)">
+                <input type="text" placeholder="Nombre Completo" required>
+                <input type="email" placeholder="Correo Electrónico" required>
+                <input type="tel" placeholder="Teléfono" required>
+                <input type="text" placeholder="Dirección" required>
+                <input type="text" placeholder="Ciudad" required>
+                <input type="text" placeholder="Código Postal" required>
+                <button type="submit" class="btn btn-primary">Completar Pedido</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Dulce Miel. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Added modal for login -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarLoginAdmin()">&times;</span>
+            <h2>Acceso Administrador</h2>
+            <form onsubmit="loginAdmin(event)">
+                <input type="text" placeholder="Usuario" id="adminUser" required>
+                <input type="password" placeholder="Contraseña" id="adminPass" required>
+                <button type="submit" class="btn btn-primary">Ingresar</button>
+            </form>
+            <p class="hint">Demo: usuario: <strong>admin</strong> | contraseña: <strong>admin</strong></p>
+        </div>
+    </div>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>
